@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Study Planner</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+
+<body>
+
+    <!-- Header -->
+    <header class="app-header">
+        <h1>AI Study Planner</h1>
+        <button onclick="toggleTheme()" id="themeToggle">🌙 Dark Mode</button>
+    </header>
+
+    <!-- Streak + Motivation -->
+    <div class="top-info">
+        <h2 id="streak">🔥 Study Streak: 0 Days</h2>
+        <p id="motivation" class="motivation-text"></p>
+        <h3 id="countdown"></h3>
+    </div>
+
+    <!-- ================= SETUP SECTION ================= -->
+    <div id="setupSection">
+
+        <div class="card">
+            <h3>Upload Syllabus Image</h3>
+            <input type="file" id="imageInput" accept="image/*">
+            <br>
+            <button onclick="extractText()">Extract Topics</button>
+        </div>
+
+        <div class="card">
+            <h3>Enter Topics (separate by comma)</h3>
+            <textarea id="topicsInput" rows="4"></textarea>
+
+            <h3>Select Exam Date</h3>
+            <input type="date" id="examDate">
+
+            <br><br>
+            <button onclick="generatePlan()">Generate Study Plan</button>
+        </div>
+
+    </div>
+
+    <!-- ================= RESULT SECTION ================= -->
+    <div id="resultSection" style="display:none;">
+
+        <div class="action-bar">
+            <button onclick="editPlan()">⬅ Edit Plan</button>
+            <button onclick="clearPlan()">Clear Plan</button>
+            <button onclick="exportPDF()">Export as PDF</button>
+        </div>
+
+        <!-- Analytics -->
+        <div id="dashboard">
+            <h2>📊 Study Analytics</h2>
+
+            <p id="totalTopics">Total Topics: 0</p>
+            <p id="totalHours">Total Hours: 0 hrs</p>
+            <p id="completionRate">Completion Rate: 0%</p>
+
+            <!-- Progress -->
+            <h3 id="progressText">0% Completed</h3>
+
+            <div id="progressContainer">
+                <div id="progressBar"></div>
+            </div>
+
+            <div class="chart-wrapper">
+                <canvas id="difficultyChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Schedule -->
+        <div id="schedule"></div>
+
+    </div>
+
+    <script src="script.js"></script>
+    <div id="quoteToast"></div>
+    <div id="floatingLayer"></div>
+    <div id="floatingLayer"></div>
+    <!-- Celebration Layer -->
+    <div id="celebrationLayer"></div>
+
+    <!-- Floating Quotes Layer -->
+    <div id="floatingLayer"></div>
+    <div id="celebrationLayer"></div>
+    <div id="floatingLayer"></div>
+    <div id="celebrationLayer"></div>
+    <div id="floatingLayer"></div>
+
+
+</body>
+</html>
